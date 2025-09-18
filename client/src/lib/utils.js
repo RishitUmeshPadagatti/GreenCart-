@@ -8,4 +8,4 @@ export function cn(...inputs) {
 export const VITE_CURRENCY = '₹'
 
 // export const BASE_URL = 'http://localhost:4000'
-export const BASE_URL = 'http://localhost:4000'
+export const BASE_URL = 'https://greencart-ff0z.onrender.com'
