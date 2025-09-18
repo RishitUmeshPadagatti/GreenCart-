@@ -3,8 +3,10 @@ import { createContext, useContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import {VITE_CURRENCY} from "../lib/utils"
+import {BASE_URL} from "../lib/utils"
 
-axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL; // Set the base URL for axios from environment variables
+axios.defaults.baseURL = BASE_URL; // Set the base URL for axios from environment variables
 axios.defaults.withCredentials = true; // Allow axios to send cookies with requests
 
 export const AppContext = createContext();
@@ -12,7 +14,7 @@ export const AppContext = createContext();
 export const AppContextProvider = ({ children }) => {          //wrap <app /> with <AppContextProvider> in main.jsx
     // This is a context provider that will provide the navigate function and user state to the entire application.
 
-   const currency = import.meta.env.VITE_CURRENCY; // Get the currency from environment variables
+   const currency = VITE_CURRENCY; // Get the currency from environment variables
     
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
@@ -25,7 +27,7 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
 
     const fetchSeller = async () => {
       try{
-        const {data} = await axios.get('/api/seller/is-auth');
+        const {data} = await axios.get(`${BASE_URL}/api/seller/is-auth`);
         if(data?.success){
           setIsSeller(true);
         }else{
@@ -39,7 +41,7 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
     //fetch user Auth status , User Data and cart items from backend
     const fetchUser = async () => {
       try{
-        const {data} = await axios.get('/api/user/is-auth');
+        const {data} = await axios.get(`${BASE_URL}/api/user/is-auth`);
         if(data?.success){
           setUser(data.user);
           setCartItems(data.user.cartItems);
@@ -54,7 +56,7 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
      //fetch all products from dummyProducts
     const fetchProducts = async () => {
       try{
-      const {data} = await axios.get('/api/products/list');
+      const {data} = await axios.get(`${BASE_URL}/api/products/list`);
       if(data.success){
         setProducts(data.products);
       }else{
@@ -80,7 +82,6 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
     
 
     //update cart item Quantity
-
     const updateCartItem = (itemID, quantity)=>{
       let cartData =structuredClone(cartItems);
 
@@ -106,7 +107,6 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
 
 
      //Get Cart Items Count
-
      const getCartCount = () => {
       let totalCount = 0;
       for(const item in cartItems){
@@ -138,7 +138,7 @@ export const AppContextProvider = ({ children }) => {          //wrap <app /> wi
      useEffect(() => {
       const updateCart = async () => {
         try{
-          const {data} = await axios.post('/api/cart/update', {cartItems});
+          const {data} = await axios.post(`${BASE_URL}/api/cart/update`, {cartItems});
           if(!data.success){
             toast.error(data.message);
           }
