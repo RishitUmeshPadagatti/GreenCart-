@@ -26,7 +26,9 @@ await connectCloudinary();
 app.use(cors({origin: [
   'http://localhost:5173',        // local dev
   'https://greencart-shiva4.vercel.app',
-  'https://green-cart-sandy.vercel.app'    // deployed frontend
+  'https://green-cart-sandy.vercel.app',    // deployed frontend
+
+  'https://green-cart-hnwiy8hp2-rishits-projects-cb1de547.vercel.app'
 ] , 
 credentials: true}));
 
